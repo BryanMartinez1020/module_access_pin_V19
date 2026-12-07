@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Administración del sistema PIN desde Ajustes -->
+    <record id="res_config_settings_view_module_pin" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.module_access_pin_V18</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="200"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Restricción PIN"
+                     string="Restricción PIN"
+                     name="module_access_pin_V18"
+                     groups="base.group_system">
+
+                    <block title="Restricción de acceso por PIN">
+                        <setting string="Contraseña maestra" class="o_pin_settings_card"
+                                 help="Proteja la administración de las restricciones con una contraseña maestra.">
+                            <div class="content-group o_pin_master_fields">
+                                <field name="pin_master_registered" invisible="1"/>
+                                <div class="alert alert-success" invisible="not pin_master_registered">
+                                    <i class="fa fa-check-circle me-2"/>Contraseña maestra registrada
+                                </div>
+                                <button name="%(module_access_pin_V18.action_module_pin_reveal)d"
+                                        type="action" string="Ver contraseña registrada" icon="fa-eye"
+                                        class="btn btn-secondary mb-3" invisible="not pin_master_registered"/>
+                                <div class="alert alert-info" invisible="pin_master_registered">
+                                    Todavía no hay contraseña maestra. Puede administrar las restricciones sin clave hasta registrar una.
+                                </div>
+                                <div class="o_pin_field_row" invisible="not pin_master_registered">
+                                    <label for="pin_master_current" string="Contraseña actual"/>
+                                    <field name="pin_master_current" password="True" widget="pin_password"
+                                           placeholder="Solo para cambiar la contraseña maestra"/>
+                                </div>
+                                <div class="o_pin_field_row">
+                                    <label for="pin_master_new" string="Nueva contraseña"/>
+                                    <field name="pin_master_new" password="True" widget="pin_password"
+                                           placeholder="Mínimo 8 caracteres"/>
+                                </div>
+                                <div class="o_pin_field_row">
+                                    <label for="pin_master_confirm" string="Confirmar contraseña"/>
+                                    <field name="pin_master_confirm" password="True" widget="pin_password"
+                                           placeholder="Repita la nueva contraseña"/>
+                                </div>
+                                <button name="action_save_pin_master" type="object" noSaveDialog="1"
+                                        string="Guardar contraseña maestra" icon="fa-save"
+                                        class="btn btn-primary mb-3"/>
+                                <div class="o_pin_settings_hint">
+                                    <i class="fa fa-info-circle me-2" aria-hidden="true"/>
+                                    Si es la primera vez, complete la nueva contraseña y su confirmación.
+                                    Luego pulse Guardar contraseña maestra.
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Administrar restricciones" class="o_pin_settings_card"
+                                 help="Elija las aplicaciones protegidas, sus PIN y los usuarios que pueden entrar sin solicitarlos.">
+                            <div class="content-group o_pin_manage_content">
+                                <div class="o_pin_access_badge">
+                                    <span invisible="not pin_master_registered"><i class="fa fa-lock me-2" aria-hidden="true"/>Acceso con contraseña maestra</span>
+                                    <span invisible="pin_master_registered"><i class="fa fa-unlock me-2" aria-hidden="true"/>Acceso sin contraseña maestra</span>
+                                </div>
+                                <button name="%(module_access_pin_V18.action_module_pin_management)d"
+                                        string="Administrar restricciones"
+                                        icon="fa-shield"
+                                        type="action"
+                                        class="btn btn-primary o_pin_manage_button"/>
+                                <p class="text-muted mb-0" invisible="not pin_master_registered">
+                                    El acceso a la administración se desbloquea durante 15 minutos.
+                                </p>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Cómo funciona">
+                        <div class="o_pin_settings_info mx-4 mb-4">
+                            <i class="fa fa-shield" aria-hidden="true"/>
+                            <div>
+                                <strong>Protección disponible desde la instalación</strong>
+                                <p class="text-muted mb-0 mt-1">
+                                    Cree una restricción para cada aplicación que desee proteger.
+                                    Todas las aplicaciones solicitan acceso. Cada empleado usa su PIN; la contraseña maestra abre cualquier aplicación.
+                                </p>
+                            </div>
+                        </div>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- FORM VIEW                                                     -->
+    <!-- ============================================================ -->
+    <record id="view_module_access_pin_form" model="ir.ui.view">
+        <field name="name">module.access.pin.form</field>
+        <field name="model">module.access.pin</field>
+        <field name="arch" type="xml">
+            <form string="Restricción de Acceso por PIN">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Inactivo" bg_color="text-bg-danger"
+                        invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="menu_id" placeholder="Seleccione un módulo..."
+                                options="{'no_create': True}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Configuración del PIN">
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="employee_id" required="1"
+                                   placeholder="Seleccione al empleado que usará este PIN..."
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="pin" password="True" widget="pin_password"
+                                placeholder="Mínimo 4 caracteres"
+                                help="Ingrese el nuevo PIN. Deje en blanco para mantener el actual."/>
+                            <field name="pin_confirm" password="True" widget="pin_password"
+                                placeholder="Repita el PIN"
+                                invisible="not pin"/>
+                        </group>
+                        <group string="Información">
+                            <field name="description" placeholder="Descripción opcional..."/>
+                            <field name="access_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Cada empleado usa su PIN para esta aplicación, sin necesitar un usuario propio de Odoo.
+                        La contraseña maestra permite acceder a todas las aplicaciones.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- LIST VIEW                                                     -->
+    <!-- ============================================================ -->
+    <record id="view_module_access_pin_list" model="ir.ui.view">
+        <field name="name">module.access.pin.list</field>
+        <field name="model">module.access.pin</field>
+        <field name="arch" type="xml">
+            <list string="Restricciones de Acceso por PIN" decoration-muted="not active">
+                <field name="menu_id"/>
+                <field name="employee_id"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="access_count"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH VIEW                                                   -->
+    <!-- ============================================================ -->
+    <record id="view_module_access_pin_search" model="ir.ui.view">
+        <field name="name">module.access.pin.search</field>
+        <field name="model">module.access.pin</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Restricciones">
+                <field name="menu_id" string="Módulo"/>
+                <field name="employee_id" string="Empleado"/>
+                <field name="description"/>
+                <filter string="Activos" name="active" domain="[('active','=',True)]"/>
+                <filter string="Inactivos" name="inactive" domain="[('active','=',False)]"/>
+                <separator/>
+                <filter string="Con PIN configurado" name="with_pin"
+                    domain="[('pin_hash','!=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_active" context="{'group_by': 'active'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ACTION                                                        -->
+    <!-- ============================================================ -->
+    <record id="action_module_access_pin" model="ir.actions.act_window">
+        <field name="name">Restricciones de Acceso por PIN</field>
+        <field name="res_model">module.access.pin</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_module_access_pin_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay restricciones de acceso configuradas
+            </p>
+            <p>
+                Cree una nueva restricción para proteger un módulo con PIN.
+            </p>
+        </field>
+    </record>
+
+</odoo>
+

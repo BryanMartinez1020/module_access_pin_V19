@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="module_access_pin_V18.ModulePinDialog">
+        <Dialog title="'Acceso a ' + props.moduleName" size="'md'" contentClass="'o_pin_access_modal'">
+            <div class="o_pin_modal_intro">
+                <span class="o_pin_modal_icon"><i class="fa fa-shield" aria-hidden="true"/></span>
+                <div>
+                    <span class="o_pin_modal_eyebrow">ACCESO PROTEGIDO</span>
+                    <h4 class="o_pin_modal_heading"><t t-esc="props.moduleName"/></h4>
+                </div>
+            </div>
+            <p class="o_pin_modal_description" t-if="props.masterOnly">Esta aplicación está reservada para el superadministrador. Ingrese la contraseña maestra.</p>
+            <p class="o_pin_modal_description" t-elif="props.employees.length">Seleccione su nombre e ingrese su PIN. El superadministrador puede usar la contraseña maestra.</p>
+            <div t-else="" class="o_pin_modal_notice">
+                No hay empleados con PIN asignado para esta aplicación.
+                El superadministrador puede ingresar con la contraseña maestra y configurar los accesos.
+            </div>
+            <div t-if="!props.masterConfigured" class="o_pin_modal_notice o_pin_modal_notice_warning">
+                Configure primero la contraseña maestra desde Ajustes → Restricción PIN.
+            </div>
+            <form class="o_pin_modal_form" t-on-submit.prevent="confirm">
+                <div class="mb-3" t-if="props.employees.length">
+                    <label for="module_pin_employee" class="form-label">Empleado</label>
+                    <select id="module_pin_employee" class="form-select" t-model="state.employeeId">
+                        <option value="">Superadministrador</option>
+                        <option t-foreach="props.employees" t-as="employee" t-key="employee.id" t-att-value="employee.id"><t t-esc="employee.name"/></option>
+                    </select>
+                </div>
+                <label for="module_pin_input" class="form-label">
+                    <t t-if="props.masterOnly">Contraseña maestra</t>
+                    <t t-else="">PIN / Contraseña maestra</t>
+                </label>
+                <div class="input-group o_pin_modal_password">
+                    <input id="module_pin_input" t-ref="pin" class="form-control" t-model="state.pin" t-att-type="state.visible ? 'text' : 'password'" autocomplete="off" placeholder="Ingrese su clave de acceso"/>
+                    <button class="btn o_pin_modal_eye" type="button" t-on-click="() => state.visible = !state.visible" t-att-aria-label="state.visible ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                        <i t-att-class="state.visible ? 'fa fa-eye-slash' : 'fa fa-eye'"/>
+                    </button>
+                </div>
+                <div t-if="state.error" class="o_pin_modal_error" role="alert"><t t-esc="state.error"/></div>
+                <button type="submit" class="d-none" tabindex="-1">Ingresar</button>
+            </form>
+            <t t-set-slot="footer">
+                <button class="btn btn-light o_pin_modal_cancel" t-on-click="props.close" t-att-disabled="state.loading">Cancelar</button>
+                <button class="btn btn-primary o_pin_modal_submit" t-on-click="confirm" t-att-disabled="state.loading">
+                    <i t-att-class="state.loading ? 'fa fa-spinner fa-spin' : 'fa fa-unlock-alt'" aria-hidden="true"/>
+                    <t t-if="state.loading">Validando…</t><t t-else="">Ingresar</t>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

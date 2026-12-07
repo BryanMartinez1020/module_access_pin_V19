@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Menús de administración dentro de Ajustes                    -->
+    <!-- ============================================================ -->
+
+    <!-- Categoría de menú dentro de Configuraciones -->
+    <menuitem
+        id="menu_module_access_pin_root"
+        name="Restricción PIN"
+        parent="base.menu_administration"
+        sequence="100"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_module_access_pin_config"
+        name="Restricción PIN"
+        parent="menu_module_access_pin_root"
+        sequence="1"/>
+
+    <menuitem
+        id="menu_module_access_pin_list"
+        name="Restricciones de Acceso"
+        parent="menu_module_access_pin_config"
+        action="action_module_pin_management"
+        sequence="1"
+        groups="base.group_system"/>
+
+    <!-- La administración se abre desde la sección lateral de Ajustes. -->
+    <record id="menu_module_access_pin_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>
+

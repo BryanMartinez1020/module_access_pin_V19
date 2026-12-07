@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="module_access_pin_V18.SettingsGate" t-inherit="web.SettingsApp" t-inherit-mode="extension">
+        <xpath expr="//t[@t-slot='default']" position="attributes">
+            <attribute name="t-if">pinGate.allowed</attribute>
+        </xpath>
+    </t>
+    <t t-name="module_access_pin_V18.SettingsPinGate">
+        <Dialog title="'Acceso a Restricción PIN'" size="'md'" contentClass="'o_pin_access_modal'">
+            <div class="o_pin_modal_intro">
+                <span class="o_pin_modal_icon"><i class="fa fa-lock" aria-hidden="true"/></span>
+                <div><span class="o_pin_modal_eyebrow">SOLO SUPERADMINISTRADOR</span>
+                    <h4 class="o_pin_modal_heading">Restricción PIN</h4>
+                </div>
+            </div>
+            <p class="o_pin_modal_description">Ingrese la contraseña maestra para abrir la configuración de accesos.</p>
+            <form class="o_pin_modal_form" t-on-submit.prevent="confirm">
+                <label for="pin_settings_gate_password" class="form-label">Contraseña maestra</label>
+                <div class="input-group o_pin_modal_password">
+                    <input id="pin_settings_gate_password" class="form-control" t-att-type="state.visible ? 'text' : 'password'" t-model="state.password" placeholder="Ingrese la contraseña maestra" autocomplete="current-password" autofocus="autofocus"/>
+                    <button type="button" class="btn o_pin_modal_eye" t-on-click="() => state.visible = !state.visible" t-att-aria-label="state.visible ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                        <i t-att-class="state.visible ? 'fa fa-eye-slash' : 'fa fa-eye'"/>
+                    </button>
+                </div>
+                <button type="submit" class="d-none" tabindex="-1">Ingresar</button>
+            </form>
+            <t t-set-slot="footer">
+                <button class="btn btn-light o_pin_modal_cancel" t-on-click="props.close" t-att-disabled="state.busy">Cancelar</button>
+                <button class="btn btn-primary o_pin_modal_submit" t-on-click="confirm" t-att-disabled="state.busy">
+                    <i t-att-class="state.busy ? 'fa fa-spinner fa-spin' : 'fa fa-unlock-alt'" aria-hidden="true"/>
+                    <t t-if="state.busy">Validando…</t><t t-else="">Ingresar</t>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

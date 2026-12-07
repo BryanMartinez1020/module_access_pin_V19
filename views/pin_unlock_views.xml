@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_module_pin_unlock_form" model="ir.ui.view">
+        <field name="name">module.pin.unlock.form</field>
+        <field name="model">module.pin.unlock</field>
+        <field name="arch" type="xml">
+            <form string="Administrar restricciones">
+                <p>Ingrese la contraseña maestra para administrar los PIN durante 15 minutos.</p>
+                <group>
+                    <field name="password" password="True" widget="pin_password" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_unlock" type="object" string="Desbloquear" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_module_pin_unlock" model="ir.actions.act_window">
+        <field name="name">Contraseña maestra</field>
+        <field name="res_model">module.pin.unlock</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_module_pin_unlock_form"/>
+        <field name="target">new</field>
+    </record>
+    <record id="action_module_pin_management" model="ir.actions.server">
+        <field name="name">Administrar restricciones</field>
+        <field name="model_id" ref="model_module_access_pin"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_management()</field>
+    </record>
+    <record id="view_module_pin_reveal_form" model="ir.ui.view">
+        <field name="name">module.pin.reveal.form</field>
+        <field name="model">module.pin.unlock</field>
+        <field name="arch" type="xml">
+            <form string="Contraseña maestra registrada" create="0" edit="0">
+                <group><field name="registered_password" readonly="1"/></group>
+                <footer><button string="Cerrar" special="cancel" class="btn-primary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_module_pin_reveal" model="ir.actions.act_window">
+        <field name="name">Ver contraseña registrada</field>
+        <field name="res_model">module.pin.unlock</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_module_pin_unlock_form"/>
+        <field name="target">new</field>
+        <field name="context">{'pin_reveal_master': True}</field>
+    </record>
+</odoo>
