@@ -152,8 +152,8 @@ class ModuleAccessPin(models.Model):
     def action_open_management(self):
         if not self.env.user.has_group('base.group_system'):
             raise AccessError(_('Se requiere acceso a Ajustes.'))
-        action = ('module_access_pin_V18.action_module_pin_unlock' if self._get_master_hash()
-                  else 'module_access_pin_V18.action_module_access_pin')
+        action = ('module_access_pin_V19.action_module_pin_unlock' if self._get_master_hash()
+                  else 'module_access_pin_V19.action_module_access_pin')
         return self.env['ir.actions.actions']._for_xml_id(action)
 
     @api.model

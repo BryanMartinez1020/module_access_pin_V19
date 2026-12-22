@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from odoo.tests.common import TransactionCase, new_test_user
 from odoo.exceptions import AccessError, ValidationError
-from odoo.addons.module_access_pin_V18.hooks import uninstall_hook
+from odoo.addons.module_access_pin_V19.hooks import uninstall_hook
 
 
 class TestPinManagement(TransactionCase):
@@ -64,13 +64,13 @@ class TestPinManagement(TransactionCase):
         self.assertTrue(self.rules.check_menu_access(self.other_menu.id)['requires_pin'])
 
     def test_master_protects_rule_management(self):
-        with patch('odoo.addons.module_access_pin_V18.models.module_access_pin.request', None):
+        with patch('odoo.addons.module_access_pin_V19.models.module_access_pin.request', None):
             with self.assertRaises(AccessError):
                 self.first_rule.with_user(self.manager).write({'pin': '9999'})
         session = {'uid': self.manager.id, 'module_pin_management': {
             'uid': self.manager.id, 'hash': self.master_hash, 'expires': time.time() + 900,
         }}
-        with patch('odoo.addons.module_access_pin_V18.models.module_access_pin.request', SimpleNamespace(session=session)):
+        with patch('odoo.addons.module_access_pin_V19.models.module_access_pin.request', SimpleNamespace(session=session)):
             self.first_rule.with_user(self.manager).write({'pin': '9999'})
             session['module_pin_management']['expires'] = 0
             with self.assertRaises(AccessError):

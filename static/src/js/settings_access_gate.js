@@ -7,7 +7,7 @@ import { SettingsPage } from "@web/webclient/settings_form_view/settings/setting
 import { SettingsApp } from "@web/webclient/settings_form_view/settings/settings_app";
 
 class SettingsPinGate extends Component {
-    static template = "module_access_pin_V18.SettingsPinGate";
+    static template = "module_access_pin_V19.SettingsPinGate";
     static components = { Dialog };
     static props = { close: Function, done: Function };
     setup() {
@@ -37,7 +37,7 @@ patch(SettingsPage.prototype, {
     setup() {
         super.setup(...arguments);
         useSubEnv({ pinExitSettings: () => {
-            const fallback = this.props.modules.find((m) => m.key !== "module_access_pin_V18");
+            const fallback = this.props.modules.find((m) => m.key !== "module_access_pin_V19");
             if (fallback) this.onSettingTabClick(fallback.key);
         } });
     },
@@ -46,8 +46,8 @@ patch(SettingsPage.prototype, {
 patch(SettingsApp.prototype, {
     setup() {
         super.setup(...arguments);
-        this.pinGate = useState({ allowed: this.props.key !== "module_access_pin_V18" });
-        if (this.props.key !== "module_access_pin_V18") return;
+        this.pinGate = useState({ allowed: this.props.key !== "module_access_pin_V19" });
+        if (this.props.key !== "module_access_pin_V19") return;
         const orm = useService("orm");
         const dialog = useService("dialog");
         const notification = useService("notification");
@@ -56,7 +56,7 @@ patch(SettingsApp.prototype, {
         useEffect(() => {
             const current = ++version;
             this.pinGate.allowed = false;
-            if (this.props.selectedTab !== "module_access_pin_V18") return;
+            if (this.props.selectedTab !== "module_access_pin_V19") return;
             let completed = false;
             const finish = (valid) => {
                 if (current !== version) return;

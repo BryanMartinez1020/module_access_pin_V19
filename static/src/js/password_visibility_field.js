@@ -5,7 +5,7 @@ import { registry } from "@web/core/registry";
 import { CharField, charField } from "@web/views/fields/char/char_field";
 
 export class PinPasswordField extends CharField {
-    static template = "module_access_pin_V18.PasswordField";
+    static template = "module_access_pin_V19.PasswordField";
 
     setup() {
         super.setup();

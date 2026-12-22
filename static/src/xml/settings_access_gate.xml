@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
-    <t t-name="module_access_pin_V18.SettingsGate" t-inherit="web.SettingsApp" t-inherit-mode="extension">
+    <t t-name="module_access_pin_V19.SettingsGate" t-inherit="web.SettingsApp" t-inherit-mode="extension">
         <xpath expr="//t[@t-slot='default']" position="attributes">
             <attribute name="t-if">pinGate.allowed</attribute>
         </xpath>
     </t>
-    <t t-name="module_access_pin_V18.SettingsPinGate">
+    <t t-name="module_access_pin_V19.SettingsPinGate">
         <Dialog title="'Acceso a Restricción PIN'" size="'md'" contentClass="'o_pin_access_modal'">
             <div class="o_pin_modal_intro">
                 <span class="o_pin_modal_icon"><i class="fa fa-lock" aria-hidden="true"/></span>

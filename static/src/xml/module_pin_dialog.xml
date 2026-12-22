@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
-    <t t-name="module_access_pin_V18.ModulePinDialog">
+    <t t-name="module_access_pin_V19.ModulePinDialog">
         <Dialog title="'Acceso a ' + props.moduleName" size="'md'" contentClass="'o_pin_access_modal'">
             <div class="o_pin_modal_intro">
                 <span class="o_pin_modal_icon"><i class="fa fa-shield" aria-hidden="true"/></span>

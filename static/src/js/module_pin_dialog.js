@@ -4,7 +4,7 @@ import { Dialog } from "@web/core/dialog/dialog";
 import { useService } from "@web/core/utils/hooks";
 
 export class ModulePinDialog extends Component {
-    static template = "module_access_pin_V18.ModulePinDialog";
+    static template = "module_access_pin_V19.ModulePinDialog";
     static components = { Dialog };
     static props = { menuId: Number, moduleName: String, employees: Array,
         masterConfigured: Boolean, masterOnly: Boolean, done: Function, close: Function };

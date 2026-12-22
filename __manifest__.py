@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'module_access_pin_V18',
-    'version': '18.0.1.0.0',
+    'name': 'module_access_pin_V19',
+    'version': '19.0.1.0.0',
     'summary': 'Protege módulos de Odoo con PIN o contraseña de acceso',
     'description': """
         Módulo de Restricción de Acceso por PIN
@@ -27,17 +27,18 @@
     ],
     'assets': {
         'web.assets_backend': [
-            'module_access_pin_V18/static/src/css/module_pin.css',
-            'module_access_pin_V18/static/src/js/module_pin_dialog.js',
-            'module_access_pin_V18/static/src/js/application_access_service.js',
-            'module_access_pin_V18/static/src/js/password_visibility_field.js',
-            'module_access_pin_V18/static/src/js/settings_access_gate.js',
-            'module_access_pin_V18/static/src/xml/module_pin_dialog.xml',
-            'module_access_pin_V18/static/src/xml/password_visibility_field.xml',
-            'module_access_pin_V18/static/src/xml/settings_access_gate.xml',
+            'module_access_pin_V19/static/src/css/module_pin.css',
+            'module_access_pin_V19/static/src/js/module_pin_dialog.js',
+            'module_access_pin_V19/static/src/js/application_access_service.js',
+            'module_access_pin_V19/static/src/js/password_visibility_field.js',
+            'module_access_pin_V19/static/src/js/settings_access_gate.js',
+            'module_access_pin_V19/static/src/xml/module_pin_dialog.xml',
+            'module_access_pin_V19/static/src/xml/password_visibility_field.xml',
+            'module_access_pin_V19/static/src/xml/settings_access_gate.xml',
         ],
     },
     'images': ['static/description/icon.svg'],
+    'pre_init_hook': 'pre_init_hook',
     'uninstall_hook': 'uninstall_hook',
     'installable': True,
     'application': False,

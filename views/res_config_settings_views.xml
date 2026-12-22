@@ -3,7 +3,7 @@
 
     <!-- Administración del sistema PIN desde Ajustes -->
     <record id="res_config_settings_view_module_pin" model="ir.ui.view">
-        <field name="name">res.config.settings.view.form.inherit.module_access_pin_V18</field>
+        <field name="name">res.config.settings.view.form.inherit.module_access_pin_V19</field>
         <field name="model">res.config.settings</field>
         <field name="priority" eval="200"/>
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
@@ -11,7 +11,7 @@
             <xpath expr="//form" position="inside">
                 <app data-string="Restricción PIN"
                      string="Restricción PIN"
-                     name="module_access_pin_V18"
+                     name="module_access_pin_V19"
                      groups="base.group_system">
 
                     <block title="Restricción de acceso por PIN">
@@ -22,7 +22,7 @@
                                 <div class="alert alert-success" invisible="not pin_master_registered">
                                     <i class="fa fa-check-circle me-2"/>Contraseña maestra registrada
                                 </div>
-                                <button name="%(module_access_pin_V18.action_module_pin_reveal)d"
+                                <button name="%(module_access_pin_V19.action_module_pin_reveal)d"
                                         type="action" string="Ver contraseña registrada" icon="fa-eye"
                                         class="btn btn-secondary mb-3" invisible="not pin_master_registered"/>
                                 <div class="alert alert-info" invisible="pin_master_registered">
@@ -60,7 +60,7 @@
                                     <span invisible="not pin_master_registered"><i class="fa fa-lock me-2" aria-hidden="true"/>Acceso con contraseña maestra</span>
                                     <span invisible="pin_master_registered"><i class="fa fa-unlock me-2" aria-hidden="true"/>Acceso sin contraseña maestra</span>
                                 </div>
-                                <button name="%(module_access_pin_V18.action_module_pin_management)d"
+                                <button name="%(module_access_pin_V19.action_module_pin_management)d"
                                         string="Administrar restricciones"
                                         icon="fa-shield"
                                         type="action"

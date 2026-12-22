@@ -1,26 +1,40 @@
-# Acceso por PIN a aplicaciones de Odoo 18
+# Acceso por PIN a aplicaciones de Odoo 19
 
-Contactos y Punto de Venta se abren sin PIN, incluidos sus submenús y aunque
-tengan una regla de PIN activa. Inventario y las demás aplicaciones protegidas
-del cliente web solicitan PIN o contraseña maestra.
-No se modifica código nativo ni se crean reglas automáticas sobre sus modelos.
+Este módulo permite que varios empleados compartan una cuenta de Odoo 19
+Enterprise y usen un PIN individual para abrir las aplicaciones autorizadas.
+
+## Acceso por aplicación
+
+| Aplicación | Credencial requerida |
+| --- | --- |
+| Contactos y Punto de Venta, incluidos sus submenús | Acceso libre, incluso con una regla de PIN activa |
+| Ajustes y Aplicaciones | Contraseña maestra una vez configurada |
+| Inventario y demás aplicaciones con reglas de empleado | PIN de un empleado autorizado o contraseña maestra |
+| Aplicaciones nuevas sin reglas de empleado | Contraseña maestra |
 
 ## Requisitos
 
-- Odoo 18 Enterprise con los módulos `base`, `web`, `web_enterprise` y `hr`.
+- Odoo 19 Enterprise con los módulos `base`, `web`, `web_enterprise` y `hr`.
 - El paquete Python `cryptography` en el entorno donde se ejecuta Odoo.
 - Acceso de administrador para instalar el módulo y configurar las restricciones.
 
 ## Instalación
 
-1. Clone el repositorio dentro de un directorio incluido en `addons_path` de Odoo. Mantenga el nombre de carpeta `module_access_pin_V18`.
+1. Clone el repositorio dentro de un directorio incluido en `addons_path` de Odoo. Mantenga el nombre de carpeta `module_access_pin_V19`.
 
    ```bash
-   git clone https://github.com/BryanMartinez1020/module_access_pin_V18.git
+   git clone https://github.com/BryanMartinez1020/module_access_pin_V19.git
    ```
 
 2. Reinicie Odoo, active el modo desarrollador y seleccione **Aplicaciones → Actualizar lista de aplicaciones**.
-3. Quite el filtro **Aplicaciones**, busque `module_access_pin_V18` e instálelo.
+3. Quite el filtro **Aplicaciones**, busque `module_access_pin_V19` e instálelo.
+
+## Actualización desde V18
+
+Instale `module_access_pin_V19` antes de desinstalar `module_access_pin_V18`.
+Durante la instalación se adoptan los identificadores externos existentes para
+reutilizar reglas, vistas y acciones. Después desinstale V18 y reinicie Odoo;
+la contraseña maestra y sus parámetros se conservan durante ese paso.
 
 ## Configuración
 
@@ -56,7 +70,7 @@ nativos. Recargue las pestañas abiertas después de desinstalar.
 Para ejecutar las pruebas del módulo, use una base de datos de pruebas al instalarlo mediante `odoo-bin`.
 
 ```bash
-./odoo-bin -d <base_de_pruebas> -i module_access_pin_V18 --test-enable --test-tags /module_access_pin_V18 --stop-after-init
+./odoo-bin -d <base_de_pruebas> -i module_access_pin_V19 --test-enable --test-tags /module_access_pin_V19 --stop-after-init
 ```
 
 Desde la raíz del repositorio, ejecute las pruebas del servicio web con Node.js.

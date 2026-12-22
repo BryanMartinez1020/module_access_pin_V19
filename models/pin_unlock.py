@@ -38,7 +38,7 @@ class ModulePinUnlock(models.TransientModel):
             return {
                 'type': 'ir.actions.act_window', 'res_model': self._name,
                 'res_id': self.id, 'view_mode': 'form',
-                'view_id': self.env.ref('module_access_pin_V18.view_module_pin_reveal_form').id,
+                'view_id': self.env.ref('module_access_pin_V19.view_module_pin_reveal_form').id,
                 'target': 'new',
             }
         self.password = False
@@ -47,4 +47,4 @@ class ModulePinUnlock(models.TransientModel):
             'hash': rules._get_master_hash(),
             'expires': time.time() + 900,
         }
-        return self.env['ir.actions.actions']._for_xml_id('module_access_pin_V18.action_module_access_pin')
+        return self.env['ir.actions.actions']._for_xml_id('module_access_pin_V19.action_module_access_pin')

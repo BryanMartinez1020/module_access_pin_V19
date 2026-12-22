@@ -79,7 +79,7 @@
                 <separator/>
                 <filter string="Con PIN configurado" name="with_pin"
                     domain="[('pin_hash','!=',False)]"/>
-                <group expand="0" string="Agrupar por">
+                <group>
                     <filter string="Estado" name="group_active" context="{'group_by': 'active'}"/>
                 </group>
             </search>
